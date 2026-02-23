@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Medical Claim Processing System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-brand">🏥 MediClaim AI</div>
+    <div class="nav-links">
+      <span id="nav-username"></span>
+      <button id="btn-logout" class="btn-nav" onclick="logout()" style="display:none">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ── AUTH SECTION ── -->
+  <div id="auth-section" class="container">
+    <div class="auth-box">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="showTab('login')">Login</button>
+        <button class="tab-btn" onclick="showTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-tab">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to process medical claims</p>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="Enter username" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" />
+        </div>
+        <button class="btn-primary full-width" onclick="login()">Login</button>
+        <div id="login-error" class="error-msg"></div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-tab" style="display:none">
+        <h2>Create Account</h2>
+        <p class="subtitle">Register to submit medical claims</p>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="reg-username" placeholder="Choose username" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="Enter email" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Choose password" />
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="reg-role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button class="btn-primary full-width" onclick="register()">Register</button>
+        <div id="register-msg" class="success-msg"></div>
+        <div id="register-error" class="error-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN DASHBOARD ── -->
+  <div id="main-section" style="display:none">
+
+    <!-- Page Tabs -->
+    <div class="page-tabs">
+      <button class="page-tab active" onclick="showPage('submit')">📋 Submit Claim</button>
+      <button class="page-tab" onclick="showPage('history')">📁 Claim History</button>
+    </div>
+
+    <!-- ── SUBMIT CLAIM PAGE ── -->
+    <div id="page-submit" class="container">
+      <div class="card">
+        <h2>Submit New Claim</h2>
+        <p class="subtitle">Fill in all patient and claim details below</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Patient Age *</label>
+            <input type="number" id="age" placeholder="e.g. 35" min="1" max="119" />
+          </div>
+          <div class="form-group">
+            <label>Gender *</label>
+            <select id="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Diagnosis Code *</label>
+            <select id="diagnosis_code">
+              <option value="">Select Code</option>
+              <option value="D001">D001 - General Illness</option>
+              <option value="D002">D002 - Cardiovascular</option>
+              <option value="D003">D003 - Orthopedic</option>
+              <option value="D004">D004 - Neurological</option>
+              <option value="D005">D005 - Oncology</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Procedure Code *</label>
+            <select id="procedure_code">
+              <option value="">Select Code</option>
+              <option value="P001">P001 - Consultation</option>
+              <option value="P002">P002 - Surgery</option>
+              <option value="P003">P003 - Diagnostics</option>
+              <option value="P004">P004 - Physiotherapy</option>
+              <option value="P005">P005 - Chemotherapy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Claim Amount (₹) *</label>
+            <input type="number" id="claim_amount" placeholder="e.g. 450000" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Policy Coverage Amount (₹) *</label>
+            <input type="number" id="policy_coverage" placeholder="e.g. 300000" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Hospital Type *</label>
+            <select id="hospital_type">
+              <option value="">Select Type</option>
+              <option value="Government">Government</option>
+              <option value="Private">Private</option>
+              <option value="Clinic">Clinic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Admission Type *</label>
+            <select id="admission_type">
+              <option value="">Select Type</option>
+              <option value="Emergency">Emergency</option>
+              <option value="Planned">Planned</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Previous Claim Count *</label>
+            <input type="number" id="previous_claim_count" placeholder="e.g. 2" min="0" />
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="submitClaim()">
+          🔍 Analyze & Submit Claim
+        </button>
+        <div id="submit-error" class="error-msg"></div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="result-card" class="card result-card" style="display:none">
+        <h2>Prediction Result</h2>
+        <div class="result-grid">
+          <div class="result-item">
+            <span class="result-label">Claim Status</span>
+            <span id="res-status" class="badge"></span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Fraud Risk</span>
+            <span id="res-fraud" class="badge"></span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Confidence Score</span>
+            <div class="confidence-bar-wrap">
+              <div id="res-conf-bar" class="confidence-bar"></div>
+            </div>
+            <span id="res-confidence" class="conf-value"></span>
+          </div>
+        </div>
+        <div class="explanation-box">
+          <h4>🧠 AI Explanation</h4>
+          <p id="res-explanation"></p>
+        </div>
+        <div class="claim-id-box">
+          <small>Claim ID: <strong id="res-claim-id"></strong></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HISTORY PAGE ── -->
+    <div id="page-history" class="container" style="display:none">
+      <div class="card">
+        <div class="history-header">
+          <h2>Claim History</h2>
+          <button class="btn-secondary" onclick="loadHistory()">🔄 Refresh</button>
+        </div>
+        <div id="history-table-wrap">
+          <p class="loading-text">Loading claims...</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

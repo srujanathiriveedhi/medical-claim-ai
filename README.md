@@ -168,5 +168,3 @@ docker run -p 8000:8000 medical-claim-ai
 - Replace SQLite with PostgreSQL for production
 - Add Redis caching for repeated claim predictions
 - Deploy on AWS ECS or Kubernetes for horizontal scaling
-- Add Celery for async claim processing queue
-- Integrate real ICD-10 and CPT code validation APIs
